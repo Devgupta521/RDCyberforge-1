@@ -4579,10 +4579,6 @@ button:focus-visible {
 }
 
 
-/* =========================================
-   RD CYBERFORGE - AUTO IMAGE SLIDER
-========================================= */
-
 .photo-slider {
   width: 100%;
   max-width: 850px;
@@ -4599,7 +4595,7 @@ button:focus-visible {
   display: flex;
   width: 400%;
   height: 100%;
-  animation: rdGallerySlide 20s infinite;
+  animation: rdGallerySlide 16s infinite;
 }
 
 .photo-slide {
@@ -4607,6 +4603,7 @@ button:focus-visible {
   width: 25%;
   height: 100%;
   padding: 0 5px;
+  box-sizing: border-box;
 }
 
 .photo-slide img {
@@ -4618,23 +4615,20 @@ button:focus-visible {
   border-radius: 12px;
 }
 
-/* Automatic sliding animation */
-
 @keyframes rdGallerySlide {
-
-  0%, 20% {
+  0%, 23% {
     transform: translateX(0);
   }
 
-  25%, 45% {
+  25%, 48% {
     transform: translateX(-25%);
   }
 
-  50%, 70% {
+  50%, 73% {
     transform: translateX(-50%);
   }
 
-  75%, 95% {
+  75%, 98% {
     transform: translateX(-75%);
   }
 
@@ -4643,35 +4637,23 @@ button:focus-visible {
   }
 }
 
-/* Tablet */
-
 @media (max-width: 768px) {
   .photo-slider {
     height: 350px;
   }
 }
 
-/* Mobile */
-
 @media (max-width: 480px) {
   .photo-slider {
     height: 260px;
-    border-radius: 12px;
-  }
-
-  .photo-slide {
-    padding: 0 3px;
   }
 }
-
-/* Accessibility */
 
 @media (prefers-reduced-motion: reduce) {
   .photo-track {
     animation: none;
   }
 }
-
 
 /* Tablet */
 
