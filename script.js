@@ -286,6 +286,53 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* ---------------------------------------------------------
+     8. RD CYBERFORGE AUTOMATIC PHOTO GALLERY
+     --------------------------------------------------------- */
+
+  const gallery = document.querySelector(".rd-gallery-section");
+
+  if (gallery) {
+    const track = gallery.querySelector(".photo-track");
+    const slides = gallery.querySelectorAll(".photo-slide");
+
+    if (track && slides.length >= 2) {
+      let currentIndex = 0;
+      const totalSlides = slides.length;
+      const slideDuration = 3000;
+      const transitionDuration = 800;
+
+      track.style.transition =
+        `transform ${transitionDuration}ms ease-in-out`;
+
+      function showNextSlide() {
+        currentIndex++;
+
+        track.style.transform =
+          `translateX(-${currentIndex * 100}%)`;
+
+        // Seamlessly return to the first photo
+        // after displaying the duplicate final slide.
+        if (currentIndex === totalSlides - 1) {
+          setTimeout(() => {
+            track.style.transition = "none";
+            track.style.transform = "translateX(0)";
+            currentIndex = 0;
+
+            // Force browser to apply the reset before
+            // restoring the sliding transition.
+            void track.offsetWidth;
+
+            track.style.transition =
+              `transform ${transitionDuration}ms ease-in-out`;
+          }, transitionDuration);
+        }
+      }
+
+      setInterval(showNextSlide, slideDuration);
+    }
+  }
+
+  /* ---------------------------------------------------------
      9. CONSOLE BRANDING
      --------------------------------------------------------- */
 
