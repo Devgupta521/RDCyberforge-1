@@ -4253,10 +4253,7 @@ button:focus-visible {
   }
 }
 
-/* ==========================================
-   RD CYBERFORGE - PREMIUM STUDENT GALLERY
-   4 Photos | Seamless Automatic Slider
-========================================== */
+/* RD CYBERFORGE AUTOMATIC GALLERY */
 
 .rd-gallery-section {
     padding: 90px 20px;
@@ -4282,9 +4279,8 @@ button:focus-visible {
 }
 
 .rd-gallery-heading h2 {
-    color: #ffffff;
+    color: #fff;
     font-size: clamp(30px, 5vw, 48px);
-    font-family: 'Space Grotesk', sans-serif;
     margin: 15px 0;
 }
 
@@ -4294,41 +4290,31 @@ button:focus-visible {
 
 .rd-gallery-heading p {
     color: #9aadc2;
-    font-size: 15px;
     line-height: 1.8;
 }
 
-/* SLIDER FRAME */
+/* SLIDER */
 
 .rd-gallery-section .photo-slider {
     width: 100%;
-    height: 480px;
-    position: relative;
+    height: 450px;
     overflow: hidden;
-    border-radius: 22px;
-    border: 1px solid rgba(40,169,255,0.4);
-
+    position: relative;
+    border-radius: 20px;
+    border: 1px solid rgba(40,169,255,.4);
     background: #08152b;
-
-    box-shadow:
-        0 0 20px rgba(0,140,255,0.12),
-        0 0 45px rgba(0,140,255,0.08);
 }
 
-/* SLIDING TRACK */
+/* TRACK */
 
 .rd-gallery-section .photo-track {
     display: flex;
     width: 500%;
     height: 100%;
-
-    animation: rdGalleryAutoSlide 20s infinite;
-    animation-timing-function: ease-in-out;
-
-    will-change: transform;
+    animation: rdGalleryMove 20s linear infinite;
 }
 
-/* INDIVIDUAL PHOTO */
+/* EACH SLIDE */
 
 .rd-gallery-section .photo-slide {
     flex: 0 0 20%;
@@ -4342,17 +4328,13 @@ button:focus-visible {
     width: 100%;
     height: 100%;
     display: block;
-
     object-fit: cover;
-    object-position: center;
-
-    border-radius: 15px;
+    border-radius: 14px;
 }
 
-/* AUTOMATIC SEAMLESS SLIDING */
+/* ANIMATION */
 
-@keyframes rdGalleryAutoSlide {
-
+@keyframes rdGalleryMove {
     0%, 16% {
         transform: translateX(0);
     }
@@ -4382,14 +4364,13 @@ button:focus-visible {
 
 .rd-gallery-caption {
     display: flex;
-    align-items: center;
     justify-content: center;
+    align-items: center;
     gap: 15px;
     margin-top: 25px;
-
     color: #28a9ff;
     font-size: 11px;
-    font-weight: 700;
+    font-weight: bold;
     letter-spacing: 3px;
 }
 
@@ -4399,48 +4380,24 @@ button:focus-visible {
     background: #168de0;
 }
 
-/* TABLET */
+/* RESPONSIVE */
 
 @media (max-width: 768px) {
-
     .rd-gallery-section {
-        padding: 65px 15px;
+        padding: 60px 15px;
     }
 
     .rd-gallery-section .photo-slider {
         height: 350px;
     }
-
 }
-
-/* MOBILE */
 
 @media (max-width: 480px) {
-
     .rd-gallery-section .photo-slider {
-        height: 260px;
-        border-radius: 14px;
+        height: 250px;
     }
-
-    .rd-gallery-section .photo-slide {
-        padding: 5px;
-    }
-
-    .rd-gallery-section .photo-slide img {
-        border-radius: 10px;
-    }
-
 }
 
-/* ACCESSIBILITY */
-
-@media (prefers-reduced-motion: reduce) {
-
-    .rd-gallery-section .photo-track {
-        animation: none !important;
-    }
-
-}
 /* =====================================================
    RD CYBERFORGE - STUDENT TALKS
 ===================================================== */
