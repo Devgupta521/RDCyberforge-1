@@ -4253,48 +4253,67 @@ button:focus-visible {
   }
 }
 
-/* =========================================
-   RD CYBERFORGE - AUTOMATIC PHOTO SLIDER
-   4 Images | HTML + CSS Only
-========================================= */
+/* ==========================================
+   RD CYBERFORGE - PREMIUM PHOTO GALLERY
+   4 Images | Automatic Smooth Slider
+   Theme: Dark Neon Blue
+========================================== */
 
 .photo-slider {
   width: 100%;
-  max-width: 850px;
-  height: 450px;
-  margin: 30px auto;
-  overflow: hidden;
+  max-width: 1000px;
+  height: 480px;
+  margin: 40px auto;
   position: relative;
-  border-radius: 18px;
-  border: 1px solid var(--border-strong);
-  box-shadow: var(--shadow-blue);
+  overflow: hidden;
+
+  border-radius: 22px;
+  border: 1px solid rgba(0, 153, 255, 0.45);
+
+  background: #050b19;
+  box-shadow:
+    0 0 15px rgba(0, 140, 255, 0.15),
+    0 0 35px rgba(0, 140, 255, 0.08);
 }
+
+/* SLIDING TRACK */
 
 .photo-track {
   display: flex;
   width: 400%;
   height: 100%;
-  animation: rdGallerySlide 16s infinite ease-in-out;
+
+  animation: rdGallerySlide 20s infinite;
+  animation-timing-function: ease-in-out;
 }
+
+/* INDIVIDUAL SLIDES */
 
 .photo-slide {
   flex: 0 0 25%;
   width: 25%;
   height: 100%;
-  padding: 0 5px;
+  padding: 8px;
   box-sizing: border-box;
 }
+
+/* PHOTO DESIGN */
 
 .photo-slide img {
   width: 100%;
   height: 100%;
+
+  display: block;
   object-fit: cover;
   object-position: center;
-  display: block;
-  border-radius: 12px;
+
+  border-radius: 16px;
+
+  filter: brightness(0.92);
+  transition: filter 0.5s ease;
 }
 
-/* AUTOMATIC 4-IMAGE SLIDING ANIMATION */
+/* AUTOMATIC SLIDING */
 
 @keyframes rdGallerySlide {
 
@@ -4319,29 +4338,34 @@ button:focus-visible {
   }
 }
 
-/* TABLET RESPONSIVE */
+/* TABLET */
 
 @media (max-width: 768px) {
   .photo-slider {
     height: 350px;
-    margin: 20px auto;
+    margin: 30px auto;
+    border-radius: 16px;
+  }
+
+  .photo-slide {
+    padding: 5px;
   }
 }
 
-/* MOBILE RESPONSIVE */
+/* MOBILE */
 
 @media (max-width: 480px) {
   .photo-slider {
     height: 260px;
-    border-radius: 12px;
+    border-radius: 14px;
   }
 
-  .photo-slide {
-    padding: 0 3px;
+  .photo-slide img {
+    border-radius: 10px;
   }
 }
 
-/* ACCESSIBILITY */
+/* REDUCED MOTION ACCESSIBILITY */
 
 @media (prefers-reduced-motion: reduce) {
   .photo-track {
