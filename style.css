@@ -4253,6 +4253,76 @@ button:focus-visible {
   }
 }
 
+.photo-slider {
+  width: 100%;
+  max-width: 850px;
+  height: 450px;
+  margin: auto;
+  overflow: hidden;
+  position: relative;
+  border-radius: 18px;
+}
+
+.photo-track {
+  display: flex;
+  width: 400%;
+  height: 100%;
+  animation: rdGallerySlide 16s infinite;
+}
+
+.photo-slide {
+  flex: 0 0 25%;
+  width: 25%;
+  height: 100%;
+  padding: 0 5px;
+  box-sizing: border-box;
+}
+
+.photo-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 12px;
+}
+
+/* Automatic 4-image sliding */
+@keyframes rdGallerySlide {
+  0%, 20% {
+    transform: translateX(0);
+  }
+
+  25%, 45% {
+    transform: translateX(-25%);
+  }
+
+  50%, 70% {
+    transform: translateX(-50%);
+  }
+
+  75%, 95% {
+    transform: translateX(-75%);
+  }
+
+  100% {
+    transform: translateX(0);
+  }
+}
+
+/* Mobile responsive */
+@media (max-width: 600px) {
+  .photo-slider {
+    height: 260px;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .photo-track {
+    animation: none;
+  }
+}
+
 /* =====================================================
    RD CYBERFORGE - STUDENT TALKS
 ===================================================== */
@@ -4578,82 +4648,6 @@ button:focus-visible {
     margin: 27px auto 0;
 }
 
-
-.photo-slider {
-  width: 100%;
-  max-width: 850px;
-  height: 450px;
-  margin: 30px auto;
-  overflow: hidden;
-  position: relative;
-  border-radius: 18px;
-  border: 1px solid var(--border-strong);
-  box-shadow: var(--shadow-blue);
-}
-
-.photo-track {
-  display: flex;
-  width: 400%;
-  height: 100%;
-  animation: rdGallerySlide 16s infinite;
-}
-
-.photo-slide {
-  flex: 0 0 25%;
-  width: 25%;
-  height: 100%;
-  padding: 0 5px;
-  box-sizing: border-box;
-}
-
-.photo-slide img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  display: block;
-  border-radius: 12px;
-}
-
-@keyframes rdGallerySlide {
-  0%, 23% {
-    transform: translateX(0);
-  }
-
-  25%, 48% {
-    transform: translateX(-25%);
-  }
-
-  50%, 73% {
-    transform: translateX(-50%);
-  }
-
-  75%, 98% {
-    transform: translateX(-75%);
-  }
-
-  100% {
-    transform: translateX(0);
-  }
-}
-
-@media (max-width: 768px) {
-  .photo-slider {
-    height: 350px;
-  }
-}
-
-@media (max-width: 480px) {
-  .photo-slider {
-    height: 260px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .photo-track {
-    animation: none;
-  }
-}
 
 /* Tablet */
 
