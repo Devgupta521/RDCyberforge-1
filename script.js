@@ -285,97 +285,45 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+ /* ---------------------------------------------------------
+   8. RD CYBERFORGE AUTOMATIC PHOTO GALLERY
+   --------------------------------------------------------- */
 
-/* ==========================================
-  8. RD CYBERFORGE - AUTOMATIC PHOTO SLIDER
-========================================== */
+const gallery = document.querySelector(".rd-gallery-section");
 
-const slider = document.querySelector(".photo-slider");
+if (gallery) {
+    const track = gallery.querySelector(".photo-track");
+    const slides = gallery.querySelectorAll(".photo-slide");
 
-if (slider) {
+    if (track && slides.length === 5) {
+        let currentIndex = 0;
+        const totalSlides = slides.length;
 
-    const track = slider.querySelector(".photo-track");
-    const slides = slider.querySelectorAll(".photo-slide");
-    const prevBtn = slider.querySelector(".prev-btn");
-    const nextBtn = slider.querySelector(".next-btn");
+        const slideDuration = 3000;
+        const transitionDuration = 800;
 
-    let currentIndex = 0;
-    let autoSlide;
+        function showNextSlide() {
+            currentIndex++;
 
-    const totalSlides = slides.length;
-    const slideDelay = 3000;
+            track.style.transform =
+                `translateX(-${currentIndex * 20}%)`;
 
-    function showSlide(index) {
+            if (currentIndex === totalSlides - 1) {
+                setTimeout(() => {
+                    track.style.transition = "none";
+                    track.style.transform = "translateX(0)";
+                    currentIndex = 0;
 
-        currentIndex = (index + totalSlides) % totalSlides;
+                    void track.offsetWidth;
 
-        track.style.transform =
-            `translateX(-${currentIndex * 100}%)`;
-
-    }
-
-    function nextSlide() {
-        showSlide(currentIndex + 1);
-    }
-
-    function prevSlide() {
-        showSlide(currentIndex - 1);
-    }
-
-    function stopAutoSlide() {
-        clearInterval(autoSlide);
-    }
-
-    function startAutoSlide() {
-        stopAutoSlide();
-        autoSlide = setInterval(nextSlide, slideDelay);
-    }
-
-    // NEXT BUTTON
-    nextBtn.addEventListener("click", () => {
-        nextSlide();
-        startAutoSlide();
-    });
-
-    // PREVIOUS BUTTON
-    prevBtn.addEventListener("click", () => {
-        prevSlide();
-        startAutoSlide();
-    });
-
-    // MOBILE SWIPE
-    let touchStartX = 0;
-    let touchEndX = 0;
-
-    slider.addEventListener("touchstart", (event) => {
-        touchStartX = event.changedTouches[0].screenX;
-        stopAutoSlide();
-    }, { passive: true });
-
-    slider.addEventListener("touchend", (event) => {
-
-        touchEndX = event.changedTouches[0].screenX;
-
-        const swipeDistance = touchStartX - touchEndX;
-
-        if (swipeDistance > 40) {
-            nextSlide();
-        } 
-        else if (swipeDistance < -40) {
-            prevSlide();
+                    track.style.transition =
+                        `transform ${transitionDuration}ms ease-in-out`;
+                }, transitionDuration);
+            }
         }
 
-        startAutoSlide();
-
-    }, { passive: true });
-
-    // PAUSE ON DESKTOP HOVER
-    slider.addEventListener("mouseenter", stopAutoSlide);
-    slider.addEventListener("mouseleave", startAutoSlide);
-
-    // START AUTOMATIC SLIDING
-    startAutoSlide();
-
+        setInterval(showNextSlide, slideDuration);
+    }
 }
 
   /* ---------------------------------------------------------
